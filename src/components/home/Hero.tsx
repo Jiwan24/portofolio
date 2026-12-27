@@ -97,18 +97,6 @@ export function Hero() {
           })}
         </ul>
 
-        <ul className="hero-meta hero-meta-bar" aria-label="Quick facts">
-          {meta.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li key={item.text}>
-                <Icon aria-hidden="true" />
-                <span>{item.text}</span>
-              </li>
-            );
-          })}
-        </ul>
-
         <p className="hero-desc">{profile.heroDescription}</p>
 
         <div className="hero-socials">
@@ -179,6 +167,18 @@ export function Hero() {
           </dl>
         </div>
       </aside>
+
+      <ul className="hero-meta hero-meta-bar" aria-label="Quick facts">
+        {meta.map((item) => {
+          const Icon = item.icon;
+          return (
+            <li key={item.text}>
+              <Icon aria-hidden="true" />
+              <span>{item.text}</span>
+            </li>
+          );
+        })}
+      </ul>
 
       <div className="hero-bar">
         <button

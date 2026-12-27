@@ -5,10 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { profile } from "@/data/profile";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { Contours } from "@/components/ui/Contours";
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -150,14 +148,13 @@ export function Navbar() {
             data-lenis-prevent
             className="tone-ink fixed inset-0 z-[60] overflow-y-auto bg-ink text-paper lg:hidden"
           >
-            <Contours variant="b" />
-            <div className="relative z-10 flex min-h-full flex-col px-6 pb-10 pt-28 sm:px-10">
+            <div className="flex min-h-full flex-col px-6 pb-[calc(32px+env(safe-area-inset-bottom))] pt-24">
               <nav aria-label="Mobile">
-                <ul className="border-t border-paper/15">
+                <ul className="grid gap-1.5">
                   {primaryLinks.map((item) => {
                     const active = isActivePath(pathname, item.href);
                     return (
-                      <li key={item.href} className="border-b border-paper/15">
+                      <li key={item.href}>
                         <Link
                           href={item.href}
                           aria-current={active ? "page" : undefined}
@@ -165,7 +162,6 @@ export function Navbar() {
                           className="mobile-overlay-link"
                         >
                           {item.label}
-                          <ArrowUpRight aria-hidden="true" />
                         </Link>
                       </li>
                     );
@@ -175,29 +171,12 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="mt-7 flex items-center justify-between gap-4 rounded-full bg-yellow px-6 py-4 text-ink transition-colors hover:bg-paper"
+                  className="mt-[18px] flex items-center justify-between gap-4 rounded-full bg-yellow px-[22px] py-4 text-ink transition-colors hover:bg-paper"
                 >
-                  <span className="cond text-[26px]">Contact</span>
-                  <span className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em]">
-                    Let&apos;s talk
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                  </span>
+                  <span className="cond text-[clamp(20px,6vw,26px)]">Contact</span>
+                  <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
                 </Link>
               </nav>
-
-              <div className="mt-auto pt-12">
-                <p className="hud-label">Open to work</p>
-                <p className="mt-2 max-w-xs text-sm leading-6 text-fog">
-                  {profile.availability}
-                </p>
-                <a
-                  href={`mailto:${profile.email}`}
-                  onClick={() => setOpen(false)}
-                  className="mt-3 inline-block text-sm text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-yellow"
-                >
-                  {profile.email}
-                </a>
-              </div>
             </div>
           </motion.div>
         )}

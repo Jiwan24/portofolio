@@ -25,9 +25,9 @@ export function PageHeader({
     <section className="relative isolate overflow-clip border-b border-rule bg-paper">
       <Contours variant="a" />
 
-      <div className="wrap relative pb-14 pt-32 sm:pt-36 lg:pb-20 lg:pt-44">
+      <div className="wrap relative pb-12 pt-[104px] sm:pt-36 lg:pb-20 lg:pt-44">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-10">
+          <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10">
             <ol className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
               {crumbs.map((crumb, index) => (
                 <li key={crumb.label} className="flex items-center gap-2">

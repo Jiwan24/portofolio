@@ -84,7 +84,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <section className="relative isolate overflow-clip bg-paper">
         <Contours variant="a" />
 
-        <div className="wrap relative pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-40">
+        <div className="wrap relative pb-12 pt-[104px] sm:pt-32 lg:pb-16 lg:pt-40">
           <Link href="/projects" className="back-link">
             <ArrowLeft aria-hidden="true" />
             All projects
@@ -166,7 +166,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       <section className="bg-paper pb-20 pt-12 lg:pb-28 lg:pt-16">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <aside className="lg:col-span-4">
+          <aside className="order-2 lg:order-1 lg:col-span-4">
             <div
               className="hud project-aside p-6 lg:sticky lg:top-28"
               data-reveal
@@ -209,7 +209,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
           </aside>
 
-          <div className="lg:col-span-8">
+          <div className="order-1 lg:order-2 lg:col-span-8">
             <div className="space-y-14 lg:space-y-16">
               <section aria-labelledby="overview-heading">
                 <SectionTitle index="01 / Overview" id="overview-heading">

@@ -48,7 +48,7 @@ export function Footer() {
     >
       <Contours variant="c" />
 
-      <div className="wrap relative pb-6 pt-20 lg:pt-28">
+      <div className="wrap relative pb-[calc(24px+env(safe-area-inset-bottom))] pt-20 lg:pt-28">
         <section
           aria-labelledby="footer-cta"
           className="contact-grid border-b border-paper/15 pb-20 lg:pb-28"

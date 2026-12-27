@@ -885,14 +885,13 @@
 .mobile-overlay-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
+  padding: 10px 0;
   color: var(--color-paper);
   font-family: var(--font-display);
   font-variation-settings:
     "wdth" 75,
     "opsz" 96;
-  font-size: clamp(36px, 11vw, 52px);
+  font-size: clamp(34px, 11vw, 48px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -902,26 +901,22 @@
 }
 
 .mobile-overlay-link:hover,
+.mobile-overlay-link:active,
 .mobile-overlay-link[aria-current="page"] {
-  color: var(--color-yellow);
-}
-
-.mobile-overlay-link svg {
-  width: 22px;
-  height: 22px;
   color: var(--color-yellow);
 }
 
 @media (max-width: 1023px) {
   .site-nav,
   .site-nav.is-scrolled {
-    top: 14px;
+    top: 16px;
     left: 0;
     grid-template-columns: 1fr auto;
     gap: 8px;
     width: 100%;
     max-width: none;
-    padding: 0 max(14px, env(safe-area-inset-left));
+    padding: 0 max(14px, env(safe-area-inset-right)) 0
+      max(14px, env(safe-area-inset-left));
     border-color: transparent;
     background: transparent;
     box-shadow: none;
@@ -931,19 +926,20 @@
   }
 
   .site-nav.is-hidden {
-    top: -84px;
+    top: -76px;
     transform: none;
   }
 
   .site-nav.is-open {
-    top: 14px !important;
+    top: 16px !important;
     transform: none !important;
   }
 
   .site-nav .nav-brand,
   .site-nav.is-scrolled .nav-brand {
-    justify-self: start;
-    padding: 9px 18px;
+    justify-self: stretch;
+    padding: 10px 18px;
+    line-height: 1;
     border-color: var(--glass-border);
     background: var(--glass);
     box-shadow: var(--glass-shadow);
@@ -972,8 +968,8 @@
 
   .nav-menu-btn {
     display: grid;
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     margin-left: 0;
     border-color: var(--glass-border);
     background: var(--glass);
@@ -1291,7 +1287,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 88px 0 22px;
+    padding: 88px 0 20px;
   }
 
   .hero-intro {
@@ -1299,8 +1295,8 @@
   }
 
   .hero-name {
-    font-size: clamp(2.15rem, 10vw, 3.4rem);
-    line-height: 0.9;
+    font-size: 8.5vw;
+    line-height: 0.84;
     white-space: nowrap;
   }
 
@@ -1325,21 +1321,36 @@
   .hero-meta-bar {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    padding-bottom: 12px;
+    align-items: center;
+    gap: 6px 18px;
+    margin: 14px var(--gutter) 0;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .hero-meta-bar li {
+    gap: 10px;
+  }
+
+  .hero-meta-bar svg {
+    width: 15px;
+    height: 15px;
+    margin-top: 0;
   }
 
   .hero-stage {
-    margin-top: 2px;
+    margin-top: 10px;
   }
 
   .hero-portrait {
     width: min(100%, 420px, 44.9966svh);
-    margin-top: 4px;
+    margin: 0 auto;
   }
 
   .hero-panels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding-top: 18px;
   }
@@ -1349,12 +1360,22 @@
   }
 
   .hero-bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
     gap: 14px;
     padding-top: 20px;
   }
 
-  .hero-cta {
-    padding: 12px 16px;
+  .hero .hero-cta.is-solid {
+    border-color: var(--color-teal);
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    color: var(--color-teal);
+    font-weight: 500;
+  }
+
+  .hero .hero-cta.is-solid:hover {
+    background: var(--color-teal);
+    color: var(--color-paper);
   }
 }
 
@@ -1363,27 +1384,17 @@
     width: min(100%, 40.7112svh);
   }
 
+  .hero-panels {
+    gap: 8px;
+  }
+
   .hero-panels .hud {
     padding: 12px;
   }
 
   .hero-cta {
-    gap: 7px;
-    padding: 12px 13px;
-  }
-
-  .hero-switch {
-    gap: 9px;
-    padding-right: 8px;
-  }
-
-  .switch-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .hero-switch-sub {
-    display: none;
+    gap: 8px;
+    padding: 12px 14px;
   }
 }
 
@@ -1394,6 +1405,7 @@
 
   .hero-cta {
     justify-self: stretch;
+    justify-content: center;
   }
 }
 
@@ -1538,28 +1550,48 @@
 }
 
 @media (max-width: 560px) {
-  .sec-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 24px;
+  .section {
+    padding-block: clamp(56px, 14vw, 80px);
   }
 
-  .sec-meta {
-    text-align: left;
+  .sec-head {
+    margin-bottom: 24px;
   }
 
   .sec-title {
     font-size: clamp(44px, 14vw, 72px);
   }
 
+  .about-text p {
+    font-size: 17px;
+  }
+
+  .skill-title {
+    font-size: 30px;
+  }
+
   .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 36px 0;
+  }
+
+  .project-title {
+    font-size: 28px;
   }
 
   .contact-title {
     font-size: clamp(64px, 20vw, 110px);
+  }
+
+  .contact-sub {
+    font-size: 16px;
+  }
+
+  .page-title {
+    font-size: clamp(3.25rem, 15vw, 6rem);
+  }
+
+  .project-note {
+    max-width: none;
   }
 }
 
@@ -1689,6 +1721,12 @@
 .hero-socials svg {
   width: 16px;
   height: 16px;
+}
+
+@media (max-width: 768px) {
+  .hero-socials {
+    display: none;
+  }
 }
 
 .hud-link:hover .hud-title {
@@ -2250,13 +2288,11 @@
   }
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1024px) {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 1024px) {
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -2271,6 +2307,14 @@
 
   .footer-nav {
     justify-content: flex-start;
+    gap: 0 18px;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-block: 0;
   }
 
   .footer-note {
@@ -2282,29 +2326,21 @@
   .about-grid {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 639px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
-}
 
-@media (max-width: 560px) {
+  .sec-meta {
+    text-align: left;
+  }
+
+  .skills-grid,
+  .projects-grid,
   .facts {
     grid-template-columns: 1fr;
-  }
-
-  .about-text p {
-    font-size: 18px;
-  }
-
-  .contact-sub {
-    font-size: 16px;
-  }
-
-  .project-note {
-    max-width: none;
   }
 }
 
@@ -2315,6 +2351,10 @@
 html.lenis,
 html.lenis body {
   height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 .lenis:not(.lenis-autoToggle).lenis-stopped {
