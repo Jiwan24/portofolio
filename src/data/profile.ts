@@ -19,12 +19,12 @@ export const profile = {
   availability: "Open to Junior .NET, Backend, and Full-Stack roles",
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
-    "hello@rahmathidayat.example",
+    "rahmaatthdyt@gmail.com",
   githubUrl:
-    process.env.NEXT_PUBLIC_GITHUB_URL?.trim() || "https://github.com/",
+    process.env.NEXT_PUBLIC_GITHUB_URL?.trim() || "https://github.com/Jiwan24",
   linkedinUrl:
     process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ||
-    "https://www.linkedin.com/",
+    "https://www.linkedin.com/in/rahmat-hidayat-83680230b",
   cvUrl: "/cv/Rahmat-Hidayat-CV.pdf",
   portrait: "/profile/rahmat-hidayat.webp",
   portraitAura: "/profile/rahmat-hidayat-aura.webp",
