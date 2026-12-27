@@ -29,9 +29,9 @@ export function Navbar() {
 
     const update = () => {
       const y = window.scrollY;
-      setScrolled(y > 28);
-      setHidden(y > lastY + 6 && y > 220 && !open);
-      if (y < lastY - 6 || y <= 220) setHidden(false);
+      setScrolled(y > 40);
+      setHidden(y > 120 && y > lastY + 4 && !open);
+      if (y < lastY - 4 || y <= 120) setHidden(false);
       lastY = y;
       ticking = false;
     };
@@ -147,6 +147,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
+            data-lenis-prevent
             className="tone-ink fixed inset-0 z-[60] overflow-y-auto bg-ink text-paper lg:hidden"
           >
             <Contours variant="b" />

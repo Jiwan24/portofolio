@@ -22,7 +22,7 @@ export function PageHeader({
   crumbs,
 }: PageHeaderProps) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-rule bg-paper">
+    <section className="relative isolate overflow-clip border-b border-rule bg-paper">
       <Contours variant="a" />
 
       <div className="wrap relative pb-14 pt-32 sm:pt-36 lg:pb-20 lg:pt-44">

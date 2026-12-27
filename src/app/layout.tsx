@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { ScrollEffects } from "@/components/ui/ScrollEffects";
 import { siteConfig } from "@/lib/site";
 
 const bricolage = Bricolage_Grotesque({
@@ -92,6 +93,7 @@ export default function RootLayout({
         </a>
 
         <MotionProvider>
+          <ScrollEffects />
           <Navbar />
           {children}
           <Footer />

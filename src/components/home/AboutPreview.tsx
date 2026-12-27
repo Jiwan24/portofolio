@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Contours } from "@/components/ui/Contours";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { profile } from "@/data/profile";
+import { revealDelay } from "@/lib/utils";
 
 const quickFacts = [
   {
@@ -26,7 +27,7 @@ const quickFacts = [
 export function AboutPreview() {
   return (
     <section
-      className="section tone-ink relative isolate overflow-hidden"
+      className="section tone-ink relative isolate overflow-clip"
       aria-labelledby="about-heading"
     >
       <Contours variant="a" />
@@ -41,20 +42,32 @@ export function AboutPreview() {
 
         <div className="about-grid">
           <div className="about-text">
-            <p>{profile.aboutIntro}</p>
-            {profile.aboutBody.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            <p data-reveal>{profile.aboutIntro}</p>
+            {profile.aboutBody.map((paragraph, index) => (
+              <p key={paragraph} data-reveal style={revealDelay(index + 1)}>
+                {paragraph}
+              </p>
             ))}
 
-            <Link href="/about" className="cut-btn about-link">
+            <Link
+              href="/about"
+              className="cut-btn about-link"
+              data-reveal
+              style={revealDelay(profile.aboutBody.length + 1)}
+            >
               More about me
               <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
 
           <dl className="facts">
-            {quickFacts.map((fact) => (
-              <div key={fact.label} className="hud fact-card">
+            {quickFacts.map((fact, index) => (
+              <div
+                key={fact.label}
+                className="hud fact-card"
+                data-reveal
+                style={revealDelay(index + 1)}
+              >
                 <dt className="hud-label">{fact.label}</dt>
                 <dd className="hud-title">{fact.value}</dd>
               </div>

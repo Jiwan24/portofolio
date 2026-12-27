@@ -25,13 +25,16 @@ export default function ProjectsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
       />
 
-      <section className="section relative isolate overflow-hidden">
+      <section className="section relative isolate overflow-clip">
         <Contours variant="b" />
 
         <div className="wrap">
           <ProjectsExplorer projects={getProjectCards()} />
 
-          <div className="tone-ink hud relative mt-16 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:gap-10 lg:p-10">
+          <div
+            className="tone-ink hud relative mt-16 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:gap-10 lg:p-10"
+            data-reveal
+          >
             <div>
               <p className="hud-label">More code</p>
               <h2 className="cond mt-3 text-[clamp(2rem,3.6vw,3.2rem)]">

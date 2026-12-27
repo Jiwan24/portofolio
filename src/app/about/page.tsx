@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { education } from "@/data/education";
 import { profile } from "@/data/profile";
 import { createPageMetadata } from "@/lib/metadata";
+import { revealDelay } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
   title: "About",
@@ -34,14 +35,17 @@ export default function AboutPage() {
       />
 
       <section
-        className="section relative isolate overflow-hidden"
+        className="section relative isolate overflow-clip"
         aria-labelledby="profile-heading"
       >
         <Contours variant="b" />
 
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-[420px] lg:mx-0">
+            <div
+              className="relative mx-auto max-w-[420px] lg:mx-0"
+              data-reveal
+            >
               <span aria-hidden="true" className="portrait-back" />
               <div className="portrait-card about-portrait">
                 <Image
@@ -56,8 +60,13 @@ export default function AboutPage() {
             </div>
 
             <dl className="mt-8 grid gap-3">
-              {glance.map((row) => (
-                <div key={row.label} className="hud fact-row">
+              {glance.map((row, index) => (
+                <div
+                  key={row.label}
+                  className="hud fact-row"
+                  data-reveal
+                  style={revealDelay(index + 1)}
+                >
                   <dt className="hud-label">{row.label}</dt>
                   <dd>{row.value}</dd>
                 </div>
@@ -67,20 +76,38 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7">
             <p className="hud-label">Professional profile</p>
-            <h2 id="profile-heading" className="cond profile-heading mt-4">
+            <h2
+              id="profile-heading"
+              className="cond profile-heading mt-4"
+              data-reveal
+            >
               Curious about the whole stack, at home in the backend.
             </h2>
 
-            <p className="mt-6 max-w-[40em] text-lg font-medium leading-8 text-ink sm:text-xl sm:leading-9">
+            <p
+              className="mt-6 max-w-[40em] text-lg font-medium leading-8 text-ink sm:text-xl sm:leading-9"
+              data-reveal
+              style={revealDelay(1)}
+            >
               {profile.aboutIntro}
             </p>
             <div className="about-prose mt-5">
-              {profile.aboutBody.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {profile.aboutBody.map((paragraph, index) => (
+                <p
+                  key={paragraph}
+                  data-reveal
+                  style={revealDelay(index + 2)}
+                >
+                  {paragraph}
+                </p>
               ))}
             </div>
 
-            <div className="hud mt-8 flex gap-4 p-6">
+            <div
+              className="hud mt-8 flex gap-4 p-6"
+              data-reveal
+              style={revealDelay(3)}
+            >
               <span className="icon-tile" aria-hidden="true">
                 <Target />
               </span>
@@ -92,7 +119,11 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
+              data-reveal
+              style={revealDelay(4)}
+            >
               <a href={profile.cvUrl} download className="cut-btn is-solid">
                 <Download aria-hidden="true" />
                 Download CV
@@ -108,8 +139,9 @@ export default function AboutPage() {
 
       <section
         id="skills"
-        className="section tone-ink relative isolate scroll-mt-20 overflow-hidden"
+        className="section tone-ink relative isolate scroll-mt-20 overflow-clip"
         aria-labelledby="about-skills-heading"
+        data-reveal-style="scan"
       >
         <Contours variant="a" />
 
@@ -121,7 +153,7 @@ export default function AboutPage() {
             sub="Tools I use in practice"
           />
 
-          <p className="section-lead">
+          <p className="section-lead" data-reveal>
             These are the technologies I have worked with in projects. The list
             stays focused on tools I can actually use to build and ship
             software.
@@ -132,7 +164,7 @@ export default function AboutPage() {
       </section>
 
       <section
-        className="section relative isolate overflow-hidden border-t border-rule"
+        className="section relative isolate overflow-clip border-t border-rule"
         aria-labelledby="education-heading"
       >
         <Contours variant="b" />
@@ -147,17 +179,28 @@ export default function AboutPage() {
 
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
-              <h3 className="cond text-[clamp(2rem,3.2vw,3rem)]">
+              <h3
+                className="cond text-[clamp(2rem,3.2vw,3rem)]"
+                data-reveal
+              >
                 Formal foundation.
               </h3>
-              <p className="mt-4 max-w-sm text-base leading-7 text-ink-soft">
+              <p
+                className="mt-4 max-w-sm text-base leading-7 text-ink-soft"
+                data-reveal
+                style={revealDelay(1)}
+              >
                 Formal studies in Informatics Engineering gave me the base for
                 everything I build today.
               </p>
             </div>
 
             <div className="lg:col-span-8">
-              <article className="hud education-card">
+              <article
+                className="hud education-card"
+                data-reveal
+                style={revealDelay(1)}
+              >
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-4">
                     <span className="icon-tile" aria-hidden="true">

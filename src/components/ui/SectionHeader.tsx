@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, revealDelay } from "@/lib/utils";
 
 interface SectionHeaderProps {
   title: string;
@@ -16,11 +16,11 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={cn("sec-head", className)}>
+    <div className={cn("sec-head", className)} data-reveal="wipe">
       <h2 id={id} className="cond sec-title">
         {title}
       </h2>
-      <div className="sec-meta">
+      <div className="sec-meta" data-reveal style={revealDelay(1)}>
         <p className="hud-label">{meta}</p>
         {sub ? <p className="sec-sub">{sub}</p> : null}
       </div>

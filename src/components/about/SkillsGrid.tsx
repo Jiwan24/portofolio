@@ -8,7 +8,7 @@ import {
 import { skillCategories } from "@/data/skills";
 import type { SkillIcon } from "@/types/skill";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { cn } from "@/lib/utils";
+import { cn, revealDelay } from "@/lib/utils";
 
 const icons: Record<SkillIcon, LucideIcon> = {
   server: Server,
@@ -20,13 +20,15 @@ const icons: Record<SkillIcon, LucideIcon> = {
 export function SkillsGrid({ className }: { className?: string }) {
   return (
     <div className={cn("skills-grid", className)}>
-      {skillCategories.map((category) => {
+      {skillCategories.map((category, index) => {
         const Icon = icons[category.icon];
 
         return (
           <section
             key={category.id}
             className="hud hud-hover skill-card flex h-full flex-col"
+            data-reveal
+            style={revealDelay(index)}
           >
             <div className="flex items-start justify-between gap-4">
               <span className="hud-label">

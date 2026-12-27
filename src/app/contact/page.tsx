@@ -7,6 +7,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { Contours } from "@/components/ui/Contours";
 import { profile } from "@/data/profile";
 import { createPageMetadata } from "@/lib/metadata";
+import { revealDelay } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
@@ -55,24 +56,34 @@ export default function ContactPage() {
       />
 
       <section
-        className="section relative isolate overflow-hidden"
+        className="section relative isolate overflow-clip"
         aria-labelledby="contact-details-heading"
+        data-reveal-style="scan"
       >
         <Contours variant="b" />
 
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="hud-label">Contact details</p>
-            <h2 id="contact-details-heading" className="cond contact-page-title mt-4">
-              Open to conversations about the right role.
-            </h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-ink-soft">
-              Reach out through the form, or use any of the channels below if
-              that is easier for you.
-            </p>
+            <div data-reveal="wipe">
+              <p className="hud-label">Contact details</p>
+              <h2
+                id="contact-details-heading"
+                className="cond contact-page-title mt-4"
+              >
+                Open to conversations about the right role.
+              </h2>
+              <p
+                className="mt-5 max-w-md text-base leading-7 text-ink-soft"
+                data-reveal
+                style={revealDelay(1)}
+              >
+                Reach out through the form, or use any of the channels below if
+                that is easier for you.
+              </p>
+            </div>
 
             <div className="contact-channels mt-8">
-              {channels.map((channel) => (
+              {channels.map((channel, index) => (
                 <a
                   key={channel.label}
                   href={channel.href}
@@ -80,6 +91,8 @@ export default function ContactPage() {
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
                   className="hud contact-channel"
+                  data-reveal
+                  style={revealDelay(index)}
                 >
                   <span className="icon-tile" aria-hidden="true">
                     {channel.icon}
@@ -98,7 +111,11 @@ export default function ContactPage() {
               ))}
             </div>
 
-            <div className="hud mt-6 p-5">
+            <div
+              className="hud mt-6 p-5"
+              data-reveal
+              style={revealDelay(3)}
+            >
               <p className="flex items-center gap-3 text-sm font-semibold text-ink">
                 <span aria-hidden="true" className="status-dot" />
                 Open to new opportunities
@@ -111,7 +128,11 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="hud contact-form-card">
+            <div
+              className="hud contact-form-card"
+              data-reveal
+              style={revealDelay(1)}
+            >
               <p className="hud-label">Message form</p>
               <h2 className="cond mt-3 text-[clamp(2rem,3.4vw,3rem)]">
                 Send a message

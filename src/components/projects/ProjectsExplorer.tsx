@@ -28,7 +28,10 @@ export function ProjectsExplorer({ projects }: { projects: ProjectCardData[] }) 
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-rule pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        className="flex flex-col gap-4 border-b border-rule pb-6 sm:flex-row sm:items-end sm:justify-between"
+        data-reveal
+      >
         <div
           role="group"
           aria-label="Filter projects by category"
@@ -62,7 +65,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectCardData[] }) 
 
       <motion.div layout className="projects-grid mt-10 lg:mt-12">
         <AnimatePresence mode="popLayout" initial={false}>
-          {filtered.map((project) => (
+          {filtered.map((project, index) => (
             <motion.div
               key={project.slug}
               layout
@@ -72,7 +75,7 @@ export function ProjectsExplorer({ projects }: { projects: ProjectCardData[] }) 
               transition={{ duration: 0.24, ease: "easeOut" }}
               className="h-full"
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} revealIndex={index} />
             </motion.div>
           ))}
         </AnimatePresence>

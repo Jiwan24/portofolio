@@ -3,17 +3,27 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectCardData } from "@/types/project";
 import { GithubIcon } from "@/components/ui/BrandIcons";
+import { revealDelay } from "@/lib/utils";
 
 interface ProjectCardProps {
   project: ProjectCardData;
   priority?: boolean;
+  revealIndex?: number;
 }
 
-export function ProjectCard({ project, priority = false }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  priority = false,
+  revealIndex = 0,
+}: ProjectCardProps) {
   const detailsHref = `/projects/${project.slug}`;
 
   return (
-    <article className="project group flex h-full flex-col">
+    <article
+      className="project group flex h-full flex-col"
+      data-reveal
+      style={revealDelay(revealIndex % 2)}
+    >
       <Link
         href={detailsHref}
         aria-label={`View details for ${project.title}`}

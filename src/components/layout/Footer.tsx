@@ -3,6 +3,7 @@ import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/lib/site";
 import { Contours } from "@/components/ui/Contours";
+import { revealDelay } from "@/lib/utils";
 
 const footerLinks = siteConfig.nav;
 
@@ -41,7 +42,10 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="tone-ink relative isolate overflow-hidden bg-ink text-paper">
+    <footer
+      className="tone-ink relative isolate overflow-clip bg-ink text-paper"
+      data-reveal-style="scan"
+    >
       <Contours variant="c" />
 
       <div className="wrap relative pb-6 pt-20 lg:pt-28">
@@ -49,17 +53,21 @@ export function Footer() {
           aria-labelledby="footer-cta"
           className="contact-grid border-b border-paper/15 pb-20 lg:pb-28"
         >
-          <div>
+          <div data-reveal="wipe">
             <p className="hud-label">Next step</p>
             <h2 id="footer-cta" className="cond contact-title mt-4">
               <span className="block">Let&apos;s</span>
               <span className="block">work.</span>
             </h2>
-            <p className="contact-sub">
+            <p className="contact-sub" data-reveal style={revealDelay(1)}>
               {profile.availability}. Send a short note about the role or
               project, and I&apos;ll reply by email.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div
+              className="mt-7 flex flex-col gap-3 sm:flex-row"
+              data-reveal
+              style={revealDelay(2)}
+            >
               <Link href="/contact" className="cut-btn is-solid">
                 <Mail aria-hidden="true" />
                 Send a message
@@ -72,7 +80,7 @@ export function Footer() {
           </div>
 
           <div className="contact-list">
-            {channels.map((channel) => (
+            {channels.map((channel, index) => (
               <a
                 key={channel.label}
                 href={channel.href}
@@ -81,6 +89,8 @@ export function Footer() {
                   : {})}
                 {...(channel.download ? { download: true } : {})}
                 className="hud contact-link"
+                data-reveal
+                style={revealDelay(index)}
               >
                 <span className="hud-label">{channel.label}</span>
                 <span className="contact-value">{channel.value}</span>
@@ -93,7 +103,7 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="footer-bar">
+        <div className="footer-bar" data-reveal>
           <Link
             href="/"
             aria-label="Rahmat Hidayat — home"

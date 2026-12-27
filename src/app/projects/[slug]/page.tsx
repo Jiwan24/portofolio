@@ -20,6 +20,7 @@ import {
 } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { createPageMetadata } from "@/lib/metadata";
+import { revealDelay } from "@/lib/utils";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -59,8 +60,10 @@ function SectionTitle({
   children: ReactNode;
 }) {
   return (
-    <div className="detail-section-title">
-      <span className="hud-label">{index}</span>
+    <div className="detail-section-title" data-reveal="wipe">
+      <span className="hud-label" data-reveal>
+        {index}
+      </span>
       <h2 id={id} className="cond">
         {children}
       </h2>
@@ -78,7 +81,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <main id="main-content">
-      <section className="relative isolate overflow-hidden bg-paper">
+      <section className="relative isolate overflow-clip bg-paper">
         <Contours variant="a" />
 
         <div className="wrap relative pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-40">
@@ -147,7 +150,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       <section className="bg-paper pb-4">
         <div className="wrap">
-          <div className="project-cover">
+          <div className="project-cover" data-reveal>
             <Image
               src={project.thumbnail}
               alt={`${project.title} cover`}
@@ -164,7 +167,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <section className="bg-paper pb-20 pt-12 lg:pb-28 lg:pt-16">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-10">
           <aside className="lg:col-span-4">
-            <div className="hud project-aside p-6 lg:sticky lg:top-28">
+            <div
+              className="hud project-aside p-6 lg:sticky lg:top-28"
+              data-reveal
+            >
               <p className="hud-label">At a glance</p>
 
               <dl className="mt-5 space-y-4">
@@ -209,7 +215,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <SectionTitle index="01 / Overview" id="overview-heading">
                   Project overview
                 </SectionTitle>
-                <p className="mt-5 text-base leading-8 text-ink-soft sm:text-[17px]">
+                <p
+                  className="mt-5 text-base leading-8 text-ink-soft sm:text-[17px]"
+                  data-reveal
+                >
                   {project.overview}
                 </p>
               </section>
@@ -218,7 +227,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <SectionTitle index="02 / Problem" id="problem-heading">
                   Problem statement
                 </SectionTitle>
-                <p className="detail-card mt-5 text-base leading-8 text-ink sm:text-[17px]">
+                <p
+                  className="detail-card mt-5 text-base leading-8 text-ink sm:text-[17px]"
+                  data-reveal
+                >
                   {project.problemStatement}
                 </p>
               </section>
@@ -229,7 +241,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </SectionTitle>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {project.objectives.map((objective, index) => (
-                    <li key={objective} className="hud detail-item flex gap-3">
+                    <li
+                      key={objective}
+                      className="hud detail-item flex gap-3"
+                      data-reveal
+                      style={revealDelay(index % 4)}
+                    >
                       <span className="hud-label pt-0.5">
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -246,8 +263,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   Main features
                 </SectionTitle>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {project.features.map((feature) => (
-                    <article key={feature.title} className="hud feature-card">
+                  {project.features.map((feature, index) => (
+                    <article
+                      key={feature.title}
+                      className="hud feature-card"
+                      data-reveal
+                      style={revealDelay(index % 4)}
+                    >
                       <span className="icon-chip" aria-hidden="true">
                         <Check />
                       </span>
@@ -266,7 +288,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <SectionTitle index="05 / Stack" id="stack-heading">
                   Technology stack
                 </SectionTitle>
-                <ul className="detail-card tags mt-5">
+                <ul className="detail-card tags mt-5" data-reveal>
                   {project.technologies.map((technology) => (
                     <li key={technology}>{technology}</li>
                   ))}
@@ -280,7 +302,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 >
                   Responsibilities
                 </SectionTitle>
-                <ul className="detail-card mt-5 space-y-4">
+                <ul className="detail-card mt-5 space-y-4" data-reveal>
                   {project.responsibilities.map((responsibility) => (
                     <li key={responsibility} className="flex gap-3">
                       <CheckCircle2
@@ -304,7 +326,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 </SectionTitle>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   {project.technicalImplementation.map((item, index) => (
-                    <article key={item.title} className="hud feature-card">
+                    <article
+                      key={item.title}
+                      className="hud feature-card"
+                      data-reveal
+                      style={revealDelay(index % 4)}
+                    >
                       <span className="hud-label">
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -327,8 +354,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   Application screenshots
                 </SectionTitle>
                 <div className="mt-5 space-y-5">
-                  {project.screenshots.map((screenshot) => (
-                    <figure key={screenshot.src} className="shot-frame">
+                  {project.screenshots.map((screenshot, index) => (
+                    <figure
+                      key={screenshot.src}
+                      className="shot-frame"
+                      data-reveal
+                      style={revealDelay(index % 4)}
+                    >
                       <Image
                         src={screenshot.src}
                         alt={screenshot.alt}
@@ -353,8 +385,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   Challenges and solutions
                 </SectionTitle>
                 <div className="mt-5 space-y-4">
-                  {project.challenges.map((item) => (
-                    <article key={item.challenge} className="detail-card">
+                  {project.challenges.map((item, index) => (
+                    <article
+                      key={item.challenge}
+                      className="detail-card"
+                      data-reveal
+                      style={revealDelay(index % 4)}
+                    >
                       <p className="hud-label">Challenge</p>
                       <p className="mt-2 text-[15px] font-medium leading-7 text-ink">
                         {item.challenge}
@@ -375,7 +412,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   Repository and live demo
                 </SectionTitle>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <article className="hud feature-card flex flex-col">
+                  <article
+                    className="hud feature-card flex flex-col"
+                    data-reveal
+                  >
                     <span className="icon-chip" aria-hidden="true">
                       <GithubIcon />
                     </span>
@@ -403,7 +443,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     )}
                   </article>
 
-                  <article className="hud feature-card flex flex-col">
+                  <article
+                    className="hud feature-card flex flex-col"
+                    data-reveal
+                    style={revealDelay(1)}
+                  >
                     <span className="icon-chip" aria-hidden="true">
                       <ExternalLink />
                     </span>
@@ -445,7 +489,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="wrap">
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="tone-ink next-card group relative isolate block overflow-hidden p-7 sm:p-10"
+            className="tone-ink next-card group relative isolate block overflow-clip p-7 sm:p-10"
+            data-reveal
           >
             <Contours variant="c" />
             <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
