@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { CertificatesSection } from "@/components/about/CertificatesSection";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
 import { SkillsOverview } from "@/components/home/SkillsOverview";
+import { certificates } from "@/data/certificates";
 import { education } from "@/data/education";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -32,6 +34,16 @@ export default function HomePage() {
       name: education.institution,
     },
     knowsAbout: skillCategories.flatMap((category) => category.skills),
+    hasCredential: certificates.map((certificate) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: certificate.title,
+      credentialCategory: "certificate",
+      recognizedBy: {
+        "@type": "Organization",
+        name: certificate.issuer,
+      },
+      url: certificate.credentialUrl,
+    })),
     subjectOf: projects.map((project) => ({
       "@type": "CreativeWork",
       name: project.title,
@@ -46,6 +58,7 @@ export default function HomePage() {
         <AboutPreview />
         <SkillsOverview />
         <FeaturedProjects className="border-t border-rule" />
+        <CertificatesSection />
       </main>
       <script
         type="application/ld+json"

@@ -3,7 +3,7 @@ export const education = {
   institution: "Universitas Dipa Makassar",
   program: "Teknik Informatika",
   degree: "Sarjana Komputer (S.Kom.)",
-  period: "2021 — 2025",
+  period: "2022 — 2026",
   location: "Makassar, Indonesia",
   summary:
     "Undergraduate studies in Informatics Engineering gave me the foundation for software development: programming, databases, software engineering, and web application design.",

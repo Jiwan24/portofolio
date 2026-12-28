@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Download, GraduationCap, Target } from "lucide-react";
+import { CertificatesSection } from "@/components/about/CertificatesSection";
 import { SkillsGrid } from "@/components/about/SkillsGrid";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Contours } from "@/components/ui/Contours";
@@ -242,6 +243,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <CertificatesSection />
     </main>
   );
 }

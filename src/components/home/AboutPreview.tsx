@@ -12,7 +12,7 @@ const quickFacts = [
   },
   {
     label: "Education",
-    value: "S.Kom., Universitas Dipa Makassar",
+    value: "Universitas Dipa Makassar",
   },
   {
     label: "Career goal",
